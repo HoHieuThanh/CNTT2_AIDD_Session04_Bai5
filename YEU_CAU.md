@@ -1,7 +1,7 @@
 # Yêu cầu cho lệnh `rename`
 
-Họ tên: ...
-Lớp: ...
+Họ tên: Hồ Hiểu Thanh
+Lớp: CNTT2
 
 Nhiệm vụ: viết khung bốn phần cho lệnh mới `rename`, dựa trên `HOP_DONG.md` (hợp đồng app hiện tại) và đề bài bên dưới. Việc giao cho agent làm ở Chặng 5 của `../CAC_BUOC.md`.
 
@@ -21,11 +21,17 @@ Thêm lệnh `rename <số> <tên mới>`: đổi tên một việc đã có.
 Giữ đúng bốn nhãn đầu dòng. Tiêu chí hoàn thành 5 đến 7 gạch; mỗi gạch là một lệnh cụ thể cộng kết quả mong đợi.
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh `rename <số> <tên mới>` để đổi tên việc Todo đã có và in thông báo nêu số, tên cũ, tên mới.
+Bối cảnh: App chạy bằng `node todo.js <lệnh> [tham số]` trên Node 22; tệp chính là `todo.js`, dữ liệu lưu trong `todos.json` cùng thư mục. Các lệnh hiện có là `add`, `list`, `done`; `list` in mỗi việc theo dạng `#<số> [ ] <tên>` hoặc `#<số> [x] <tên>`, còn lỗi lệnh in một dòng và thoát mã 1.
+Ràng buộc: Chỉ sửa `todo.js`; không cài gói npm, không đổi cách lưu của `todos.json`. Lệnh `rename` giữ nguyên số, trạng thái và các việc khác; tên mới gồm nhiều từ kể cả khi không có dấu nháy. Khi không làm được, in một dòng nêu lý do, thoát mã 1 và giữ nguyên dữ liệu. Ba lệnh cũ `add`, `list`, `done` giữ nguyên hành vi.
 Tiêu chí hoàn thành:
-- ...
+- Với #2 tên `Gửi lịch demo` chưa xong, chạy `node todo.js rename 2 "Gửi lịch demo cho khách"` in `Đã đổi tên #2: Gửi lịch demo -> Gửi lịch demo cho khách`; `list` hiện tên mới, còn số và trạng thái của mọi việc giữ nguyên.
+- Với #1 tên `A`, chạy `node todo.js rename 1 Gửi lịch demo` in `Đã đổi tên #1: A -> Gửi lịch demo`, nhận đủ tên nhiều từ dù không có dấu nháy.
+- Với dữ liệu trống, chạy lần lượt `node todo.js add "A"`, `node todo.js list`, `node todo.js done 1`; kết quả lần lượt là `Đã thêm #1: A`, `#1 [ ] A`, `Đã xong #1: A`.
+- Với số không hợp lệ `abc`, chạy `node todo.js rename abc X` in một dòng nêu lý do, thoát mã 1 và giữ nguyên `todos.json`.
+- Khi không có việc #99, chạy `node todo.js rename 99 X` in một dòng nêu lý do, thoát mã 1 và giữ nguyên `todos.json`.
+- Khi thiếu tên mới, chạy `node todo.js rename 1` in một dòng nêu lý do, thoát mã 1 và giữ nguyên `todos.json`.
+- Khi tên mới chỉ có khoảng trắng, chạy `node todo.js rename 1 "   "` in một dòng nêu lý do, thoát mã 1 và giữ nguyên `todos.json`.
 ```
 
 ## Tự kiểm
